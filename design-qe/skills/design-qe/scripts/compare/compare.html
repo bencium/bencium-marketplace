@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>design-qe · screenshot comparison</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; color: #1d1d1f; background: #fafafa; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 24px; color: #555; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+  .PASS { color: #0a6b2d; font-weight: 600; }
+  .FAIL { color: #b3261e; font-weight: 600; }
+  .NOT_MEASURED, .NO_BASELINE { color: #8a5a00; font-weight: 600; }
+  .images { display: flex; gap: 12px; margin-top: 8px; }
+  .images figure { margin: 0; }
+  .images img { max-width: 260px; border: 1px solid #ddd; display: block; }
+  figcaption { font-size: 12px; color: #666; }
+</style>
+</head>
+<body>
+<h1>Screenshot comparison</h1>
+<p class="lead" id="status">Comparing captures with approved baselines…</p>
+<table>
+  <thead><tr><th>Screen</th><th>Result</th><th>Pixels changed</th><th>Details</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script type="module" src="/compare.js"></script>
+</body>
+</html>

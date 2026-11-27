@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>design-qe · receiving results</title>
+<style>body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; color: #1d1d1f; }</style>
+</head>
+<body>
+<h1 style="font-size:18px">design-qe is receiving results</h1>
+<p id="status">Waiting for the page under test…</p>
+<script>
+// Public pages cannot send results to this machine directly without a
+// browser permission prompt. Instead the page under test opens this tab and
+// hands results over with postMessage; this tab, being on localhost, saves
+// them to the run folder. Only messages from the page under test are taken.
+(async () => {
+  const { url } = await (await fetch('/api/run')).json();
+  const allowedOrigin = new URL(url).origin;
+  const status = document.getElementById('status');
+  let saved = 0;
+
+  window.addEventListener('message', async (event) => {
+    if (event.origin !== allowedOrigin || !event.data || event.data.type !== 'dqe-result') return;
+    const { file, body } = event.data;
+    const response = await fetch(`/api/results?file=${encodeURIComponent(file)}`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body });
+    const reply = response.ok ? { type: 'dqe-saved', file, path: (await response.json()).path } : { type: 'dqe-save-failed', file, reason: `server answered ${response.status}` };
+    event.source.postMessage(reply, event.origin);
+    if (response.ok) status.textContent = `Saved ${++saved} result file(s). Latest: ${file}.json`;
+  });
+
+  if (window.opener) window.opener.postMessage({ type: 'dqe-receiver-ready' }, allowedOrigin);
+  status.textContent = `Ready for results from ${allowedOrigin}`;
+})();
+</script>
+</body>
+</html>

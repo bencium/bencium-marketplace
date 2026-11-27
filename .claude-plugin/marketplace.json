@@ -181,6 +181,15 @@
       "author": { "name": "bencium.io", "url": "https://bencium.io" },
       "category": "productivity",
       "keywords": ["bence", "statusline", "observability", "hooks", "emotion"]
+    },
+    {
+      "name": "design-qe",
+      "source": "./design-qe",
+      "description": "Design QA in your agent's own browser: rendered colours, type, spacing and radii vs DESIGN.md / tokens / Figma variables, overflow and cut-off content per screen width, screenshot baselines, axe-core accessibility and contrast, plus a labelled opinion pass. Gaps say NOT measured, never pass.",
+      "version": "1.0.0",
+      "author": { "name": "bencium.io", "url": "https://bencium.io" },
+      "category": "design",
+      "keywords": ["bence", "design-qa", "design-tokens", "visual-regression", "accessibility", "responsive"]
     }
   ]
 }

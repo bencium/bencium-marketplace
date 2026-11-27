@@ -1,0 +1,7 @@
+{
+  "name": "design-qe-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Helper scripts for the design-qe skill. No install step: pixelmatch (Mapbox, ISC) and axe-core (Deque, MPL-2.0) are vendored in ./vendor.",
+  "engines": { "node": ">=20" }
+}

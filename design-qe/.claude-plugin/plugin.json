@@ -1,0 +1,7 @@
+{
+  "name": "design-qe",
+  "version": "1.0.0",
+  "description": "Design QA in your agent's own browser: checks rendered colours, type, spacing and radii against DESIGN.md / design tokens / Figma variables, finds overflow and cut-off content at each screen width, compares screenshots with approved baselines, runs axe-core accessibility and contrast checks, and adds a clearly labelled opinion pass. Anything it could not check says NOT measured.",
+  "author": { "name": "bencium.io", "url": "https://bencium.io" },
+  "keywords": ["design-qa", "design-tokens", "visual-regression", "accessibility", "responsive"]
+}
